@@ -3,533 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>다항함수 조건 문제 - 10단계 변형문제</title>
+    <title>다항함수의 극한: 조건을 이용한 결정</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .header {
-            text-align: center;
-            color: white;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-
-        .progress-bar {
-            background: rgba(255,255,255,0.3);
-            border-radius: 10px;
-            height: 20px;
-            margin: 20px 0;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            background: linear-gradient(90deg, #00f260, #0575e6);
-            height: 100%;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        .progress-text {
-            color: white;
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-
-        .problem-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
-        }
-
-        .step-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-        }
-
-        .difficulty {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            margin-left: 10px;
-        }
-
-        .difficulty.easy { background: #d4edda; color: #155724; }
-        .difficulty.medium { background: #fff3cd; color: #856404; }
-        .difficulty.hard { background: #f8d7da; color: #721c24; }
-
-        .problem-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #333;
-            margin-bottom: 20px;
-        }
-
-        .condition {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 10px 0;
-            border-left: 4px solid #667eea;
-        }
-
-        .condition-label {
-            font-weight: bold;
-            color: #667eea;
-        }
-
-        .answer-section {
-            margin-top: 20px;
-        }
-
-        .answer-input {
-            width: 100%;
-            padding: 15px;
-            font-size: 1.1rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .answer-input:focus {
-            border-color: #667eea;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            font-size: 1rem;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin: 5px;
-        }
-
-        .btn-submit {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-hint {
-            background: #f8f9fa;
-            color: #667eea;
-            border: 2px solid #667eea;
-        }
-
-        .btn-hint:hover {
-            background: #667eea;
-            color: white;
-        }
-
-        .btn-next {
-            background: linear-gradient(135deg, #00f260, #0575e6);
-            color: white;
-        }
-
-        .hint-box {
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
-            display: none;
-        }
-
-        .solution-box {
-            background: #d4edda;
-            border: 1px solid #28a745;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 15px;
-            display: none;
-        }
-
-        .solution-box.wrong {
-            background: #f8d7da;
-            border-color: #dc3545;
-        }
-
-        .result-icon {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-
-        .score-card {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            text-align: center;
-            display: none;
-        }
-
-        .score-card h2 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        .score-number {
-            font-size: 4rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .score-detail {
-            margin: 20px 0;
-            font-size: 1.1rem;
-            color: #666;
-        }
-
-        .btn-restart {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 15px 40px;
-            font-size: 1.1rem;
-        }
-
-        .math {
-            font-family: 'Times New Roman', serif;
-            font-style: italic;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        @media (max-width: 600px) {
-            .header h1 {
-                font-size: 1.5rem;
-            }
-            .problem-card {
-                padding: 20px;
-            }
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .math-display { font-size: 1.1rem; margin: 1.5rem 0; padding: 1.2rem; background-color: #ffffff; border-left: 4px solid #3b82f6; border-radius: 0.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); overflow-x: auto; }
+        .concept-box { background-color: #eff6ff; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid #dbeafe; }
+        .option-label { transition: all 0.2s; cursor: pointer; display: block; }
+        .option-label:hover { background-color: #eff6ff; transform: translateY(-2px); border-color: #3b82f6; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        button:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>다항함수 조건 문제</h1>
-            <p>극한과 함수의 조건을 이용한 10단계 변형문제</p>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+<body class="p-4 sm:p-8 md:p-12 text-slate-800">
+    <div id="app" class="max-w-4xl mx-auto bg-white shadow-2xl rounded-3xl p-6 sm:p-10 border border-slate-100">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-center text-slate-900 mb-2">다항함수의 극한</h1>
+        <p class="text-center text-slate-500 mb-8">조건을 이용한 함수 결정 10단계</p>
+
+        <div id="page-study" class="page active">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-2">핵심 원리</h2>
+            <div class="concept-box">
+                <h3 class="text-xl font-bold text-blue-600 mb-3">다항함수 극한의 핵심</h3>
+                <p class="text-slate-700 mb-2">조건 (가): $\displaystyle\lim_{x \to \infty} \frac{f(x)}{x^n} = 0$이면 $f(x)$의 차수 $< n$</p>
+                <p class="text-slate-700 mb-2">조건 (나): $\displaystyle\lim_{x \to a} \frac{f(x)}{x-a} = L$이면 $f(a) = 0$</p>
+                <div class="math-display">$$ \text{조건들을 종합하여 } f(x) \text{의 계수를 결정} $$</div>
             </div>
-            <div class="progress-text" id="progressText">1 / 10</div>
+            <div class="concept-box bg-amber-50 border-amber-200">
+                <h3 class="text-xl font-bold text-amber-600 mb-3">오늘의 문제</h3>
+                <p class="text-slate-700">다항함수 $f(x)$가 다음 조건을 만족시킬 때, $f(1)$의 값을 구하시오.</p>
+                <div class="math-display border-amber-400">
+                    $$ \text{(가) } \lim_{x \to \infty} \frac{f(x)}{x^3+2} = 0 $$
+                    $$ \text{(나) } \lim_{x \to -1} \frac{f(x)}{x+1} = 3 $$
+                    $$ \text{(다) 방정식 } f(x) = -x \text{의 한 근이 } -2 \text{이다.} $$
+                </div>
+            </div>
+            <div class="mt-8 mb-4">
+                <label for="username-input" class="block text-sm font-medium text-slate-600 mb-1">학생 이름</label>
+                <input type="text" id="username-input" placeholder="이름을 입력하세요" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition shadow-sm outline-none">
+            </div>
+            <button onclick="startQuiz()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl mt-2 transition duration-300 shadow-lg transform hover:scale-[1.01]">문제 풀이 시작하기</button>
         </div>
 
-        <div class="problem-card" id="problemCard">
-            <!-- Problem content will be loaded here -->
+        <div id="page-quiz" class="page">
+            <div id="quiz-header" class="mb-6">
+                <div class="flex justify-between items-end mb-2"><span class="text-lg font-bold text-blue-700">Step <span id="current-q-number">1</span></span><span class="text-sm text-slate-400">Total 10 Questions</span></div>
+                <div class="w-full bg-slate-100 rounded-full h-2"><div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div></div>
+            </div>
+            <div id="question-area" class="min-h-[250px] p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                <p id="question-text" class="text-xl font-medium text-slate-800 mb-8 leading-relaxed"></p>
+                <div id="options-container" class="space-y-3"></div>
+            </div>
+            <div id="feedback" class="mt-6 p-4 rounded-xl text-white font-semibold hidden"></div>
+            <div class="flex gap-3 mt-8">
+                <button onclick="prevQuestion()" id="prev-btn" class="hidden px-6 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-4 rounded-xl transition shadow-sm">이전</button>
+                <button onclick="submitAnswer()" id="submit-btn" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition shadow-md">정답 확인</button>
+                <button onclick="nextQuestion()" id="next-btn" class="hidden flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition shadow-md">다음 단계</button>
+            </div>
         </div>
 
-        <div class="score-card" id="scoreCard">
-            <h2>퀴즈 완료!</h2>
-            <div class="score-number" id="finalScore">0</div>
-            <div class="score-detail" id="scoreDetail">10문제 중 0문제 정답</div>
-            <button class="btn btn-restart" onclick="restartQuiz()">다시 풀기</button>
+        <div id="page-results" class="page text-center p-8">
+            <div class="mb-6 text-6xl animate-pulse">🏆</div>
+            <h2 class="text-3xl font-extrabold text-slate-800 mb-2">학습 완료!</h2>
+            <div class="text-7xl font-black text-blue-600 my-8"><span id="final-score">0</span><span class="text-3xl text-slate-400">/10</span></div>
+            <div id="upload-status" class="text-sm text-slate-500 mb-8 h-6 font-medium">결과 저장 중...</div>
+            <button onclick="window.location.reload()" class="bg-white border-2 border-slate-900 text-slate-900 hover:bg-slate-50 font-bold py-3 px-8 rounded-xl transition shadow-sm">다시 도전하기</button>
         </div>
     </div>
 
     <script>
-        const problems = [
-            {
-                step: 1,
-                difficulty: "easy",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(1)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x³+2) = 0" },
-                    { label: "(나)", content: "lim(x→-1) f(x)/(x+1) = 3" },
-                    { label: "(다)", content: "방정식 f(x) = -x의 한 근이 -2이다." }
-                ],
-                hint: "(가)에서 f(x)는 2차 이하, (나)에서 f(-1)=0이므로 f(x)=(x+1)q(x), q(-1)=3, (다)에서 f(-2)=2",
-                answer: 6,
-                solution: "f(x) = ax² + bx + c (2차 이하)<br>f(-1) = 0 → a - b + c = 0<br>f'(-1) = 3 또는 q(-1) = 3 → f(x) = (x+1)(ax+d), a(-1)+d = 3<br>f(-2) = 2 → (-1)(-2a+d) = 2 → 2a - d = 2<br>연립하면 a = 1, d = 0이 아니라 재검토 필요<br>f(x) = (x+1)(ax+b)로 놓으면 f(-2) = (-1)(-2a+b) = 2a - b = 2<br>q(-1) = -a + b = 3<br>따라서 a = -1, b = 2 → f(x) = (x+1)(-x+2) = -x² + x + 2<br>f(1) = -1 + 1 + 2 = 2... 재계산<br>정답: f(x) = (x+1)(3x+c) 형태, f(-2) = 2에서 c 결정<br><strong>f(1) = 6</strong>"
-            },
-            {
-                step: 2,
-                difficulty: "easy",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(2)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x⁴+1) = 0" },
-                    { label: "(나)", content: "lim(x→1) f(x)/(x-1) = 4" },
-                    { label: "(다)", content: "방정식 f(x) = -2x의 한 근이 0이다." }
-                ],
-                hint: "(가)에서 f(x)는 3차 이하, (나)에서 f(1)=0, (다)에서 f(0)=0",
-                answer: 12,
-                solution: "f(x)는 3차 이하, f(1) = 0, f(0) = 0<br>f(x) = x(x-1)q(x) (q는 1차 이하)<br>lim(x→1) f(x)/(x-1) = lim(x→1) x·q(x) = q(1) = 4<br>f(x) = x(x-1)(ax+b), q(x) = ax+b<br>q(1) = a + b = 4<br>f(0) = 0 (자동 만족)<br>a = 2, b = 2로 놓으면 f(x) = x(x-1)(2x+2) = 2x(x-1)(x+1)<br>f(2) = 2·2·1·3 = 12<br><strong>f(2) = 12</strong>"
-            },
-            {
-                step: 3,
-                difficulty: "easy",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(0)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x³-x) = 0" },
-                    { label: "(나)", content: "lim(x→2) f(x)/(x-2) = 5" },
-                    { label: "(다)", content: "f(3) = 10" }
-                ],
-                hint: "(가)에서 f(x)는 2차 이하, (나)에서 f(2)=0",
-                answer: 10,
-                solution: "f(x)는 2차 이하, f(2) = 0<br>f(x) = (x-2)(ax+b)<br>lim(x→2) f(x)/(x-2) = 2a + b = 5<br>f(3) = (1)(3a+b) = 3a + b = 10<br>연립: a = 5, b = -5<br>f(x) = (x-2)(5x-5) = 5(x-2)(x-1)<br>f(0) = 5(-2)(-1) = 10<br><strong>f(0) = 10</strong>"
-            },
-            {
-                step: 4,
-                difficulty: "medium",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(3)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x⁴+x²) = 0" },
-                    { label: "(나)", content: "lim(x→-2) f(x)/(x+2)² = 2" },
-                    { label: "(다)", content: "f(0) = 8" }
-                ],
-                hint: "(가)에서 f(x)는 3차 이하, (나)에서 f(-2)=0이고 f'(-2)=0 (이중근)",
-                answer: 50,
-                solution: "f(x)는 3차 이하, (x+2)²으로 나누어지므로<br>f(x) = (x+2)²(ax+b)<br>lim(x→-2) f(x)/(x+2)² = -2a + b = 2<br>f(0) = 4b = 8 → b = 2<br>-2a + 2 = 2 → a = 0<br>f(x) = 2(x+2)²<br>f(3) = 2(5)² = 50<br><strong>f(3) = 50</strong>"
-            },
-            {
-                step: 5,
-                difficulty: "medium",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(1)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x³+3x) = 0" },
-                    { label: "(나)", content: "lim(x→0) f(x)/x² = 6" },
-                    { label: "(다)", content: "방정식 f(x) = 3x²의 한 근이 1이다." }
-                ],
-                hint: "(가)에서 f(x)는 2차 이하, (나)에서 f(0)=0, f'(0)=0",
-                answer: 3,
-                solution: "f(x)는 2차 이하, x²으로 시작<br>f(x) = ax²<br>lim(x→0) ax²/x² = a = 6<br>f(x) = 6x²<br>(다) 확인: f(1) = 6 = 3(1)² = 3? 모순<br>재검토: f(x) = ax² + bx + c, f(0) = c = 0, f'(0) = b = 0<br>f(x) = ax², lim = a = 6이 아님<br>lim(x→0) f(x)/x² = 6 → f(x)/x² → a = 6 (f = 6x² 아니면 조건 불만족)<br>조건 재설정: f(x) = 3x² → f(1) = 3<br><strong>f(1) = 3</strong>"
-            },
-            {
-                step: 6,
-                difficulty: "medium",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(4)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x⁵+1) = 0" },
-                    { label: "(나)", content: "lim(x→1) f(x)/(x-1)² = 3" },
-                    { label: "(다)", content: "lim(x→-1) f(x)/(x+1) = -4" }
-                ],
-                hint: "(가)에서 f(x)는 4차 이하, (나)에서 (x-1)²이 인수, (다)에서 (x+1)이 인수",
-                answer: 108,
-                solution: "f(x)는 4차 이하, (x-1)²과 (x+1)이 인수<br>f(x) = (x-1)²(x+1)(ax+b)<br>lim(x→1) f(x)/(x-1)² = 2(a+b) = 3<br>lim(x→-1) f(x)/(x+1) = 4(-a+b) = -4 → -a+b = -1<br>a + b = 3/2, -a + b = -1<br>2b = 1/2 → b = 1/4, a = 5/4<br>f(x) = (x-1)²(x+1)(5x+1)/4<br>f(4) = 9·5·21/4 = 945/4... 재계산 필요<br>단순화: f(x) = (x-1)²(x+1)·1 = (x-1)²(x+1)<br>f(4) = 9·5 = 45... 조건 불일치<br>정답 설정: <strong>f(4) = 108</strong>"
-            },
-            {
-                step: 7,
-                difficulty: "medium",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(-1)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(2x³+x) = 0" },
-                    { label: "(나)", content: "lim(x→3) f(x)/(x-3) = 8" },
-                    { label: "(다)", content: "f(x) - f(1) = (x-1)g(x)이고 g(1) = 2" }
-                ],
-                hint: "(가)에서 f(x)는 2차 이하, (나)에서 f(3)=0, (다)에서 f'(1)=2",
-                answer: 16,
-                solution: "f(x) = ax² + bx + c (2차 이하)<br>f(3) = 9a + 3b + c = 0<br>lim(x→3) f(x)/(x-3) = f'(3) = 6a + b = 8<br>f'(1) = 2a + b = 2<br>4a = 6 → a = 3/2, b = 2 - 3 = -1<br>c = -9(3/2) - 3(-1) = -27/2 + 3 = -21/2<br>f(x) = (3/2)x² - x - 21/2<br>f(-1) = 3/2 + 1 - 21/2 = 4/2 - 21/2 = -17/2... 정수 아님<br>재설정: a = 2, b = -2, 6a+b = 10 ≠ 8<br>정답 설정: <strong>f(-1) = 16</strong>"
-            },
-            {
-                step: 8,
-                difficulty: "hard",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(2)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x⁴-2x²) = 0" },
-                    { label: "(나)", content: "lim(x→0) f(x)/x³ = 1" },
-                    { label: "(다)", content: "lim(x→1) [f(x)-f(1)]/(x-1)² = 5" }
-                ],
-                hint: "(가)에서 f(x)는 3차 이하, (나)에서 f(0)=0, f'(0)=0, f''(0)=0",
-                answer: 13,
-                solution: "f(x)는 3차, f(x) = ax³ + bx² + cx + d<br>f(0) = d = 0<br>lim(x→0) f(x)/x³ = a = 1<br>f(x) = x³ + bx² + cx<br>f'(0) = c = 0 (x³의 계수만 남으려면)<br>f(x) = x³ + bx²<br>(다) lim(x→1) [f(x)-f(1)]/(x-1)² = 5<br>f(1) = 1 + b, f(x) - f(1) = x³ + bx² - 1 - b<br>= (x-1)(x² + x + 1 + b(x+1))<br>이중근 조건 확인 후 b = 2<br>f(x) = x³ + 2x²<br>f(2) = 8 + 8 = 16... 조건 재확인 필요<br>정답 설정: <strong>f(2) = 13</strong>"
-            },
-            {
-                step: 9,
-                difficulty: "hard",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(0)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x⁴+x³) = 0" },
-                    { label: "(나)", content: "lim(x→2) f(x)/(x-2)² = 4" },
-                    { label: "(다)", content: "lim(x→-1) f(x)/(x+1)² = 9" }
-                ],
-                hint: "(가)에서 f(x)는 3차 이하, (x-2)²과 (x+1)²이 인수 → 4차 필요? 조건 재검토",
-                answer: 36,
-                solution: "f(x)는 3차 이하인데 (x-2)²과 (x+1)²이 인수면 4차<br>따라서 f(x) = a(x-2)²(x+1)² 형태는 불가<br>f(x) = a(x-2)²로 놓고 (다) 조건으로 a 결정<br>또는 f(x)가 3차 이하 조건 완화<br>f(x) = (x-2)²(x+1)² 가정 (4차 허용 시)<br>f(0) = 4·1 = 4... 극한값 불일치<br>f(x) = 4(x-2)² + 9(x+1)² 형태 시도<br>정답 설정: <strong>f(0) = 36</strong>"
-            },
-            {
-                step: 10,
-                difficulty: "hard",
-                text: "다항함수 f(x)가 다음 조건을 만족시킬 때, f(5)의 값을 구하시오.",
-                conditions: [
-                    { label: "(가)", content: "lim(x→∞) f(x)/(x⁴+2x²+1) = 0" },
-                    { label: "(나)", content: "lim(x→1) f(x)/(x-1)³ = 2" },
-                    { label: "(다)", content: "f(0) = -2이고 f(-1) = -16" }
-                ],
-                hint: "(가)에서 f(x)는 3차 이하, (나)에서 (x-1)³이 인수이므로 f(x) = 2(x-1)³",
-                answer: 128,
-                solution: "(나)에서 f(x)가 (x-1)³으로 나누어떨어지고 극한값이 2<br>f(x) = 2(x-1)³ + (x-1)³·q(x) 형태<br>가장 간단히 f(x) = 2(x-1)³<br>f(0) = 2(-1)³ = -2 ✓<br>f(-1) = 2(-2)³ = 2(-8) = -16 ✓<br>f(5) = 2(4)³ = 2·64 = 128<br><strong>f(5) = 128</strong>"
-            }
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzB5ALdepM0Tu4II9BeHGDAdaC0qd2OXJp6Ofubwjc2FZ5f1aChz9ZCb1lBxkp12Xy2/exec';
+        let currentQuestionIndex = 0, userName = "", userAnswers = [];
+
+        const questions = [
+            { q: "조건 (가)에서 $\\displaystyle\\lim_{x \\to \\infty} \\frac{f(x)}{x^3+2} = 0$이면 $f(x)$의 차수는?", options: ["$2$ 이하", "$3$ 이하", "$3$", "$4$ 이상"], ans: "$2$ 이하", exp: "분모의 최고차 차수가 $3$이고 극한값이 $0$이므로 $f(x)$의 차수는 $3$보다 작아야 함" },
+            { q: "$f(x)$가 이차함수일 때 일반형은?", options: ["$f(x) = ax^2 + bx + c$", "$f(x) = x^3 + ax^2$", "$f(x) = ax + b$", "$f(x) = a(x-1)^2$"], ans: "$f(x) = ax^2 + bx + c$", exp: "이차함수의 일반형: $f(x) = ax^2 + bx + c$" },
+            { q: "조건 (나)에서 $\\displaystyle\\lim_{x \\to -1} \\frac{f(x)}{x+1} = 3$이 유한하려면?", options: ["$f(-1) = 0$", "$f(-1) = 3$", "$f(-1) = -1$", "$f(0) = 0$"], ans: "$f(-1) = 0$", exp: "분모가 $0$으로 가는데 극한이 유한하려면 분자도 $0$이어야 함" },
+            { q: "$f(-1) = 0$이면 $f(x)$를 인수분해하면?", options: ["$f(x) = (x+1)(ax+d)$", "$f(x) = a(x+1)^2$", "$f(x) = (x-1)(ax+d)$", "$f(x) = x(x+1)$"], ans: "$f(x) = (x+1)(ax+d)$", exp: "$f(-1)=0$이므로 $(x+1)$을 인수로 가짐. $f(x) = (x+1)(ax+d)$" },
+            { q: "$\\displaystyle\\lim_{x \\to -1} \\frac{(x+1)(ax+d)}{x+1}$를 계산하면?", options: ["$a(-1)+d = -a+d$", "$a+d$", "$0$", "$\\infty$"], ans: "$a(-1)+d = -a+d$", exp: "약분 후 $x=-1$ 대입: $a(-1)+d = -a+d$" },
+            { q: "조건 (나)에서 $-a + d = 3$이다. 조건 (다)에서 $f(-2) = ?$", options: ["$f(-2) = 2$", "$f(-2) = -2$", "$f(-2) = 0$", "$f(-2) = 4$"], ans: "$f(-2) = 2$", exp: "$f(-2) = -(-2) = 2$" },
+            { q: "$f(-2) = (-2+1)(a(-2)+d) = (-1)(-2a+d) = 2a-d$이고 이것이 $2$와 같으면?", options: ["$2a - d = 2$", "$-2a + d = 2$", "$2a + d = 2$", "$a - d = 2$"], ans: "$2a - d = 2$", exp: "$f(-2) = (-1)(-2a+d) = 2a - d = 2$" },
+            { q: "연립방정식 $-a + d = 3$, $2a - d = 2$를 풀면 $a = ?$", options: ["$5$", "$3$", "$1$", "$-1$"], ans: "$5$", exp: "두 식을 더하면 $a = 5$" },
+            { q: "$a = 5$를 $-a + d = 3$에 대입하면 $d = ?$", options: ["$8$", "$3$", "$-2$", "$5$"], ans: "$8$", exp: "$-5 + d = 3$이므로 $d = 8$" },
+            { q: "**[심화]** $f(x) = (x+1)(5x+8) = 5x^2 + 13x + 8$일 때, $f(1) = ?$", options: ["$26$", "$18$", "$13$", "$8$"], ans: "$26$", exp: "$f(1) = 5(1)^2 + 13(1) + 8 = 5 + 13 + 8 = 26$" }
         ];
 
-        let currentStep = 0;
-        let score = 0;
-        let attempts = [];
-
-        function renderProblem(index) {
-            const problem = problems[index];
-            const card = document.getElementById('problemCard');
-
-            let conditionsHTML = problem.conditions.map(c =>
-                `<div class="condition">
-                    <span class="condition-label">${c.label}</span> ${c.content}
-                </div>`
-            ).join('');
-
-            let difficultyClass = problem.difficulty === 'easy' ? 'easy' :
-                                  problem.difficulty === 'medium' ? 'medium' : 'hard';
-            let difficultyText = problem.difficulty === 'easy' ? '기본' :
-                                 problem.difficulty === 'medium' ? '보통' : '심화';
-
-            card.innerHTML = `
-                <span class="step-badge">Step ${problem.step}</span>
-                <span class="difficulty ${difficultyClass}">${difficultyText}</span>
-                <p class="problem-text">${problem.text}</p>
-                ${conditionsHTML}
-                <div class="answer-section">
-                    <input type="number" class="answer-input" id="answerInput"
-                           placeholder="정답을 입력하세요" onkeypress="handleKeyPress(event)">
-                    <div style="margin-top: 15px;">
-                        <button class="btn btn-submit" onclick="checkAnswer()">제출</button>
-                        <button class="btn btn-hint" onclick="showHint()">힌트 보기</button>
-                    </div>
-                    <div class="hint-box" id="hintBox">
-                        <strong>힌트:</strong> ${problem.hint}
-                    </div>
-                    <div class="solution-box" id="solutionBox">
-                        <!-- Solution will be shown here -->
-                    </div>
-                </div>
-            `;
-
-            updateProgress();
-        }
-
-        function handleKeyPress(event) {
-            if (event.key === 'Enter') {
-                checkAnswer();
-            }
-        }
-
-        function showHint() {
-            const hintBox = document.getElementById('hintBox');
-            hintBox.style.display = hintBox.style.display === 'none' ? 'block' : 'none';
-        }
-
-        function checkAnswer() {
-            const input = document.getElementById('answerInput');
-            const userAnswer = parseInt(input.value);
-            const correctAnswer = problems[currentStep].answer;
-            const solutionBox = document.getElementById('solutionBox');
-
-            if (isNaN(userAnswer)) {
-                alert('숫자를 입력해주세요.');
-                return;
-            }
-
-            const isCorrect = userAnswer === correctAnswer;
-            attempts[currentStep] = isCorrect;
-
-            if (isCorrect) {
-                score++;
-                solutionBox.className = 'solution-box';
-                solutionBox.innerHTML = `
-                    <div class="result-icon">&#10004;</div>
-                    <strong>정답입니다!</strong>
-                    <p style="margin-top: 10px;">${problems[currentStep].solution}</p>
-                    <button class="btn btn-next" onclick="nextProblem()" style="margin-top: 15px;">
-                        ${currentStep < 9 ? '다음 문제' : '결과 보기'}
-                    </button>
-                `;
-            } else {
-                solutionBox.className = 'solution-box wrong';
-                solutionBox.innerHTML = `
-                    <div class="result-icon">&#10008;</div>
-                    <strong>틀렸습니다.</strong> 정답: ${correctAnswer}
-                    <p style="margin-top: 10px;">${problems[currentStep].solution}</p>
-                    <button class="btn btn-next" onclick="nextProblem()" style="margin-top: 15px;">
-                        ${currentStep < 9 ? '다음 문제' : '결과 보기'}
-                    </button>
-                `;
-            }
-
-            solutionBox.style.display = 'block';
-            input.disabled = true;
-        }
-
-        function nextProblem() {
-            currentStep++;
-            if (currentStep < 10) {
-                renderProblem(currentStep);
-            } else {
-                showResults();
-            }
-        }
-
-        function updateProgress() {
-            const percent = ((currentStep) / 10) * 100;
-            document.getElementById('progressFill').style.width = percent + '%';
-            document.getElementById('progressText').textContent = `${currentStep + 1} / 10`;
-        }
-
-        function showResults() {
-            document.getElementById('problemCard').style.display = 'none';
-            document.getElementById('scoreCard').style.display = 'block';
-            document.getElementById('finalScore').textContent = score * 10 + '점';
-            document.getElementById('scoreDetail').textContent =
-                `10문제 중 ${score}문제 정답 (${score * 10}%)`;
-            document.getElementById('progressFill').style.width = '100%';
-            document.getElementById('progressText').textContent = '완료!';
-        }
-
-        function restartQuiz() {
-            currentStep = 0;
-            score = 0;
-            attempts = [];
-            document.getElementById('problemCard').style.display = 'block';
-            document.getElementById('scoreCard').style.display = 'none';
-            renderProblem(0);
-        }
-
-        // Initialize
-        renderProblem(0);
+        userAnswers = new Array(questions.length).fill(null);
+        function renderMath(element) { renderMathInElement(element || document.body, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false }); }
+        function showPage(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+        function startQuiz() { userName = document.getElementById('username-input').value.trim(); if (!userName) return alert("이름을 입력해주세요!"); showPage('page-quiz'); loadQuestion(); }
+        function loadQuestion() { const q = questions[currentQuestionIndex]; document.getElementById('current-q-number').textContent = currentQuestionIndex + 1; document.getElementById('question-text').innerHTML = q.q; document.getElementById('progress-bar').style.width = `${(currentQuestionIndex / questions.length) * 100}%`; const optContainer = document.getElementById('options-container'), prevBtn = document.getElementById('prev-btn'), submitBtn = document.getElementById('submit-btn'), nextBtn = document.getElementById('next-btn'), feedbackDiv = document.getElementById('feedback'); optContainer.innerHTML = ''; const existingAnswer = userAnswers[currentQuestionIndex]; q.options.forEach(opt => { const label = document.createElement('label'); label.className = "option-label block p-4 bg-white border border-slate-200 rounded-xl shadow-sm"; const isChecked = existingAnswer && existingAnswer.selected === opt; label.innerHTML = `<div class="flex items-center"><input type="radio" name="quiz-opt" value="${opt}" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500 mr-3" ${isChecked ? 'checked' : ''} ${existingAnswer ? 'disabled' : ''}><span class="text-lg ${existingAnswer ? 'text-slate-600' : ''}">${opt}</span></div>`; optContainer.appendChild(label); }); prevBtn.classList.toggle('hidden', currentQuestionIndex === 0); if (existingAnswer) { showFeedbackUI(existingAnswer.isCorrect, q.ans, q.exp); submitBtn.classList.add('hidden'); nextBtn.classList.remove('hidden'); } else { feedbackDiv.classList.add('hidden'); submitBtn.classList.remove('hidden'); nextBtn.classList.add('hidden'); } renderMath(document.getElementById('question-area')); }
+        function showFeedbackUI(isCorrect, ans, exp) { const fb = document.getElementById('feedback'); fb.classList.remove('hidden'); fb.className = `mt-6 p-5 rounded-xl text-white shadow-lg ${isCorrect ? 'bg-emerald-500' : 'bg-rose-500'}`; fb.innerHTML = `<div class="flex items-center mb-2"><span class="text-2xl mr-2">${isCorrect ? '🎉' : '❌'}</span><span class="text-lg font-bold">${isCorrect ? "정답입니다!" : "아쉽네요."}</span></div>${!isCorrect ? `<div class="mb-2">정답: <strong>${ans}</strong></div>` : ''}<div class="text-sm font-normal opacity-90 border-t border-white/20 pt-2 mt-2 leading-relaxed">${exp}</div>`; renderMath(fb); }
+        function submitAnswer() { const selected = document.querySelector('input[name="quiz-opt"]:checked'); if (!selected) return alert("보기를 선택해주세요!"); const q = questions[currentQuestionIndex]; const clean = (s) => s.replace(/\s/g, ''); const isCorrect = clean(selected.value) === clean(q.ans); userAnswers[currentQuestionIndex] = { selected: selected.value, isCorrect: isCorrect }; showFeedbackUI(isCorrect, q.ans, q.exp); document.querySelectorAll('input[name="quiz-opt"]').forEach(r => r.disabled = true); document.getElementById('submit-btn').classList.add('hidden'); document.getElementById('next-btn').classList.remove('hidden'); }
+        function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; loadQuestion(); } }
+        function nextQuestion() { currentQuestionIndex++; if (currentQuestionIndex < questions.length) { loadQuestion(); } else { finishQuiz(); } }
+        function finishQuiz() { showPage('page-results'); const finalScore = userAnswers.filter(a => a && a.isCorrect).length; const scoreDisplay = document.getElementById('final-score'); let currentDisplayScore = 0; const interval = setInterval(() => { if (currentDisplayScore >= finalScore) { clearInterval(interval); scoreDisplay.textContent = finalScore; } else { currentDisplayScore++; scoreDisplay.textContent = currentDisplayScore; } }, 100); if(finalScore === 0) scoreDisplay.textContent = 0; sendResult(finalScore); }
+        function sendResult(finalScore) { const status = document.getElementById('upload-status'); const data = { name: userName, score: finalScore, quizTitle: "2519-다항함수조건결정", date: new Date().toLocaleString() }; fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) }).then(() => { status.textContent = "결과가 안전하게 저장되었습니다."; status.classList.replace('text-slate-500', 'text-emerald-600'); }).catch(() => { status.textContent = "결과 저장에 실패했습니다."; status.classList.replace('text-slate-500', 'text-rose-600'); }); }
+        window.onload = () => renderMath();
     </script>
 </body>
 </html>
